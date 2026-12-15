@@ -155,11 +155,12 @@ app.post("/registro", async function (req, res) {
   const { nome, email, senha } = req.body;
 
   if (!nome || !email || !senha) {
-    return res.status(400).json({ erro: "Nome, email e senha são obrigatórios." });
+    return res.status(400).json({ erro: "Nome, email e senha são obrigatórios.", sucesso: false
+     });
   }
 
   try{
-    const usuarioExistente = await pool.query("SELECT id FROM registro WHERE email = $1", [email]);
+    const usuarioExistente = await pool.query("SELECT id FROM registro WHERE email = $1", [email.trim().toLowerCase()]);
 
     if(usuarioExistente.rows.length > 0){
       return res.status(400).json({
